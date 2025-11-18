@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>{{ titulo() }}</h2>
+
+<form [formGroup]="form" class="formulario-examen">
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo de Examen</mat-label>
+    <mat-select formControlName="tipo_examen" required>
+      <mat-option value="laboratorio">Laboratorio</mat-option>
+      <mat-option value="auxiliar">Auxiliar</mat-option>
+      <mat-option value="ecografía">Ecografía</mat-option>
+      <mat-option value="otros">Otros</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Diagnóstico Presuntivo</mat-label>
+    <input matInput formControlName="diagnt_presuntivo" />
+  </mat-form-field>
+
+  <div class="pdf-section">
+    <label class="pdf-label" for="pdfInput">Archivos PDF asociados:</label>
+<input
+  id="pdfInput"
+  type="file"
+  accept="application/pdf"
+  multiple
+  (change)="onArchivosSeleccionados($event)"
+/>
+
+    <input
+      type="file"
+      accept="application/pdf"
+      multiple
+      (change)="onArchivosSeleccionados($event)"
+    />
+
+    <ul *ngIf="pdfsAsociados.length > 0">
+      <li *ngFor="let pdf of pdfsAsociados; let i = index">
+        📄 {{ pdf }}
+        <button mat-icon-button color="warn" type="button" (click)="quitarPdf(i)">
+          🗑️
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="acciones">
+    <button mat-stroked-button color="warn" type="button" (click)="cancelar()">Cancelar</button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      (click)="guardar()"
+      [disabled]="form.invalid"
+    >
+      {{ data.examen ? 'Guardar Cambios' : 'Agregar Examen' }}
+    </button>
+  </div>
+</form>

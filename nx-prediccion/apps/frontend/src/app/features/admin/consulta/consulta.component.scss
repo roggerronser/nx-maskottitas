@@ -1,0 +1,102 @@
+.consulta-container {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%; 
+  }
+
+  .search-box {
+    flex: 1;              
+    min-width: 260px;     
+  }
+
+  button[mat-raised-button] {
+    white-space: nowrap;   
+  }
+}
+
+.tabla-container {
+  display: block;
+}
+
+.card-container {
+  display: none;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.subcomponents-wrapper {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  justify-content: space-between;
+}
+
+.examen-wrapper,
+.resultado-wrapper {
+  flex: 1;
+  min-width: 45%;
+}
+
+/* 🌐 Responsivo */
+@media (max-width: 768px) {
+  .tabla-container {
+    display: none;
+  }
+
+  .card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .consulta-card {
+    background-color: #fafafa;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .consulta-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .card-expanded {
+    margin-top: 12px;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+  }
+
+  .subcomponents-wrapper {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

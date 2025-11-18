@@ -1,0 +1,21 @@
+<div class="detalle-cliente" *ngIf="cliente; else sinCliente">
+  <h2>👤 Detalle del Cliente</h2>
+
+  <!-- Datos generales del cliente -->
+  <div class="info-general">
+    <p><strong>ID:</strong> {{ cliente.id_cliente }}</p>
+    <p><strong>Nombre:</strong> {{ cliente.nombres }} {{ cliente.apellidos }}</p>
+    <p><strong>Dirección:</strong> {{ cliente.direccion }}</p>
+    <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+  </div>
+
+  <hr />
+
+  <!-- Pacientes asociados (usa directamente el componente PacientesComponent) -->
+  <h3>🐾 Pacientes del Cliente</h3>
+  <app-pacientes [clienteSeleccionado]="cliente"></app-pacientes>
+</div>
+
+<ng-template #sinCliente>
+  <p>Selecciona un cliente para ver sus detalles.</p>
+</ng-template>
